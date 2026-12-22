@@ -1,122 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="IZxvq40px9eIGerUIonzXZlipLh4kSrytqUqw8Gz-Vg" />
-  <meta name="description" content="Henri Salokangas — Senior Researcher at Finnish Institute for Health and Welfare (THL). Research on health economics, mental health, labor markets, and causal inference." />
-  <title>Henri Salokangas</title>
-  <link rel="icon" href="/favicon.ico" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-
-  <!-- Structured metadata for search engines -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Henri Salokangas",
-    "jobTitle": "Senior Researcher",
-    "affiliation": {
-      "@type": "Organization",
-      "name": "Finnish Institute for Health and Welfare (THL)"
-    },
-    "url": "https://henri-salokangas.github.io/",
-    "email": "henri.salokangas@thl.fi",
-    "knowsAbout": ["health economics", "mental health", "labor markets", "causal inference", "quasi-experimental methods"]
-  }
-  </script>
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --blue: #1e6b45; --blue-light: #d4ead9; --text: #1a1a1a;
-      --muted: #6b7280; --border: #e5e7eb;
-    }
-    body { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: var(--text); background: #fff; }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    header { background: #fff; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); transition: box-shadow 0.2s; }
-    header.scrolled { box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
-    .header-inner { max-width: 1100px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: center; gap: 32px; height: 52px; }
-    .header-name { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.9); letter-spacing: 0.01em; white-space: nowrap; }
-    nav { display: flex; gap: 18px; }
-    nav a { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; text-transform: uppercase; transition: color 0.15s; white-space: nowrap; }
-    nav a:hover { color: var(--text); text-decoration: none; }
-    nav a.active { color: var(--text); font-weight: 600; }
-    nav a.nav-cv { color: var(--blue); }
-    nav a.nav-cv:hover { color: var(--text); }
-    .layout { max-width: 1100px; margin: 0 auto; display: flex; gap: 32px; padding: 0 40px; align-items: flex-start; }
-    .sidebar { width: 260px; flex-shrink: 0; position: sticky; top: 52px; padding: 48px 0 60px; padding-right: 24px; }
-    .main-content { flex: 1; min-width: 0; padding-bottom: 80px; }
-    .sidebar-photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; object-position: center 10%; border: 3px solid var(--blue-light); box-shadow: 0 2px 12px rgba(30,107,69,0.10); display: block; margin-bottom: 20px; }
-    .sidebar h1 { font-family: 'EB Garamond', serif; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); margin-bottom: 16px; line-height: 1.25; }
-    .sidebar .position { font-size: 13px; color: var(--text); line-height: 1.65; margin-bottom: 14px; }
-    .sidebar .position a { color: var(--blue); font-weight: 600; }
-    .sidebar-about { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
-    .sidebar-about p + p { margin-top: 8px; }
-    .sidebar-links { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-    .sidebar-links .email { font-size: 13px; color: var(--text); font-weight: 400; }
-    .sidebar-btn { display: inline-block; padding: 4px 12px; background: transparent; color: var(--muted) !important; border: 1px solid var(--border); border-radius: 4px; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; transition: color 0.15s, border-color 0.15s, background 0.15s; text-decoration: none !important; }
-    .sidebar-btn:hover { color: var(--text) !important; border-color: #aaa; }
-    .sidebar-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    .sidebar-btn-icon { width: 30px; height: 26px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
-    .sidebar-btn-icon svg { width: 14px; height: 14px; }
-    .about-intro { padding-top: 28px; font-size: 15px; line-height: 1.8; color: #333; }
-    .section-subheading { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 20px; margin-bottom: 4px; }
-    .lang-note { font-style: normal; font-weight: 400; color: var(--muted); opacity: 0.7; }
-    .about-intro p + p { margin-top: 10px; }
-    section { padding-top: 36px; scroll-margin-top: 68px; }
-    #top { scroll-margin-top: 80px; }
-    section h2 { font-family: 'EB Garamond', serif; font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 14px; padding-left: 10px; border-left: 3px solid var(--blue); }
-    .paper { padding: 10px 0; }
-    .paper:first-child { padding-top: 4px; }
-    .paper-title { font-weight: 600; font-size: 14.5px; color: var(--text); line-height: 1.45; }
-    .paper-meta { font-size: 13.5px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
-    .paper-meta a { color: var(--muted); text-decoration: underline; text-decoration-color: #ccc; text-underline-offset: 2px; }
-    .paper-meta a:hover { color: var(--text); text-decoration-color: #888; }
-    .paper-meta .journal { font-style: italic; font-weight: 600; color: var(--text); }
-    .paper-title-link { color: var(--text); text-decoration: underline; text-decoration-color: #bbb; text-underline-offset: 2px; }
-    .paper-title-link:hover { color: var(--blue); text-decoration-color: var(--blue); }
-    .paper-inline-links { font-weight: 400; font-size: 13px; color: var(--muted); }
-    .paper-inline-links a { color: var(--muted); text-decoration: none; }
-    .paper-inline-links a:hover { color: var(--blue); text-decoration: underline; }
-    .finnish-item { padding: 10px 0; }
-    .finnish-item:first-child { padding-top: 4px; }
-    .finnish-title { font-size: 14.5px; font-weight: 600; line-height: 1.45; }
-    .finnish-meta { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
-    .teaching-item { padding: 8px 0; border-bottom: 1px solid var(--border); }
-    .teaching-item:last-child { border-bottom: none; }
-    .teaching-title { font-size: 14.5px; font-weight: 600; line-height: 1.45; }
-    .teaching-meta { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
-    .news-list { list-style: none; padding: 0; }
-    .news-list li { display: flex; gap: 16px; padding: 6px 0; font-size: 13.5px; line-height: 1.5; }
-    .news-list li .news-year { color: var(--muted); font-weight: 500; white-space: nowrap; min-width: 38px; }
-    @media (max-width: 700px) {
-      .layout { flex-direction: column; padding: 0 20px; gap: 0; }
-      .sidebar { position: static; width: 100%; padding: 28px 0 24px; border-right: none; border-bottom: 1px solid var(--border); }
-      .sidebar-photo { width: 100px; height: 100px; }
-      .sidebar h1 { font-size: 24px; }
-      header { position: sticky; top: 0; }
-      .header-inner { height: auto; padding: 10px 20px; flex-direction: column; gap: 0; }
-      nav { flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 4px 0; }
-      nav a { font-size: 11px; }
-    }
-  </style>
-</head>
-<body>
-
 <script>
 // ============================================================
-//  EDIT YOUR CONTENT HERE
+// EDIT YOUR CONTENT HERE
 // ============================================================
 
 const PROFILE = {
-  name:  "Henri Salokangas",
-  photo: "Henri-Salokangas-3_2b.jpg",          // replace with your photo filename
+  name: "Henri Salokangas",
+  photo: "Henri-Salokangas-3_2b.jpg",
   email: "henri.salokangas@thl.fi",
-  cv:    "CV_Salokangas.pdf",  // replace with your CV filename when ready
-  scholar: "https://scholar.google.com/citations?user=q0zL8ioAAAAJ",                 // add your Google Scholar URL here
-  orcid:   "https://orcid.org/0000-0003-3918-9253",                 // add your ORCID URL here
+  cv: "CV_Salokangas.pdf",
+  scholar: "https://scholar.google.com/citations?user=q0zL8ioAAAAJ",
+  orcid: "https://orcid.org/0000-0003-3918-9253",
   position: [
     'Senior Researcher, <strong><a href="https://thl.fi">Finnish Institute for Health and Welfare (THL)</a></strong>',
     'Visiting Researcher, <strong><a href="https://www.utu.fi/en/research/invest">INVEST Research Flagship Centre</a></strong>, University of Turku',
@@ -126,10 +19,13 @@ const PROFILE = {
 };
 
 const ABOUT = [
- `I am a senior researcher in Finnish Institute for Health and Welfare (THL) working at the intersection of health economics, labor economics, epidemiology and sociology. My research studies how life events — including health shocks, job loss, child birth, migration and exposure to warfare — shape individuals' labor market trajectories and family outcomes, with a focus on causal identification using Finnish administrative register data. I'm also chairing the <a href="https://www.ttts.fi/finhess">Finnish Health Economics Seminar Series (FINHESS)</a>.`,
+  `I am a senior researcher in Finnish Institute for Health and Welfare (THL) working at the intersection of health economics, labor economics, epidemiology and sociology. My research studies how life events — including health shocks, job loss, child birth, migration and exposure to warfare — shape individuals' labor market trajectories and family outcomes, with a focus on causal identification using Finnish administrative register data. I'm also chairing the <a href="https://www.ttts.fi/finhess">Finnish Health Economics Seminar Series (FINHESS)</a>.`
 ];
 
 
+// ============================================================
+// WORK IN PROGRESS
+// ============================================================
 
 const WORK_IN_PROGRESS = [
   {
@@ -138,14 +34,16 @@ const WORK_IN_PROGRESS = [
     badge: 'Part of the <a href="https://thl.fi/en/research/projects/health-and-work-ability-of-working-age-women-in-finland-vn-ella-">VN-ELLA project</a>',
     links: []
   },
-   {
+  {
     title: "Parental Job Loss and Children's Socioeconomic Disadvantage",
     coauthors: 'with <a href="https://www.utu.fi/fi/ihmiset/niko-eskelinen">Niko Eskelinen</a> and <a href="https://www.utu.fi/en/research/invest">Laura Jernström</a>',
     badge: "INVEST Working Papers 136/2024 · <em>submitted</em>",
-    links: [["Working paper", "https://osf.io/preprints/socarxiv/bs3fd_v1"]]
+    links: [
+      ["Working paper", "https://osf.io/preprints/socarxiv/bs3fd_v1"]
+    ]
   },
   {
-    title: "Health \"Shocks\"",
+    title: 'Health "Shocks"',
     coauthors: 'with <a href="https://sites.google.com/site/mhalla1980/">Martin Halla</a> and <a href="https://ossitahvonen.github.io/">Ossi Tahvonen</a>',
     badge: "",
     links: []
@@ -156,13 +54,13 @@ const WORK_IN_PROGRESS = [
     badge: "",
     links: []
   },
-    {
+  {
     title: "Mental Health Treatment Among Family Members After a Relative's Cancer Diagnosis",
     coauthors: 'with <a href="http://www.petribockerman.fi/">Petri Böckerman</a>, <a href="https://www.utu.fi/en/people/mika-kortelainen">Mika Kortelainen</a>, <a href="https://scholar.google.com/citations?user=i1rj0fwAAAAJ&hl=en">Jaana Suvisaari</a>, and <a href="https://mariavaalavuo.com">Maria Vaalavuo</a>',
     badge: "<em>submitted</em>",
     links: []
   },
-   {
+  {
     title: "The Impact of Musculoskeletal Disorders on Employment Outcomes: A Nationwide Finnish Cohort Study",
     coauthors: 'with <a href="https://www.utu.fi/fi/ihmiset/jukka-laaksonen">Jukka Laaksonen</a>, <a href="https://miquel-serra.github.io/">Miquel Serra-Burriel</a>, and <a href="https://sites.google.com/site/saaksvuori/home">Lauri Sääksvuori</a>',
     badge: "<em>submitted</em>",
@@ -180,13 +78,13 @@ const WORK_IN_PROGRESS = [
     badge: "",
     links: []
   },
-    {
+  {
     title: "Causal Effect of Education on Cognitive Health: Evidence from Compulsory Schooling Reforms",
     coauthors: 'with <a href="https://www.utu.fi/fi/ihmiset/kim-karppinen">Kim Karppinen</a>, <a href="https://www.utu.fi/en/people/mika-kortelainen">Mika Kortelainen</a>, and <a href="https://uefconnect.uef.fi/ismo.linnosmaa/">Ismo Linnosmaa</a>',
     badge: "<em>submitted</em>",
     links: []
   },
-    {
+  {
     title: "Health Shocks, Psychiatric Morbidity and Genes: Evidence from Cancer Diagnoses",
     coauthors: 'with <a href="https://researchportal.helsinki.fi/fi/persons/katri-pauliina-kantoj%C3%A4rvi/">Katri Kantojärvi</a>',
     badge: "",
@@ -200,48 +98,65 @@ const WORK_IN_PROGRESS = [
   }
 ];
 
- const RESTING_PAPERS = [
-   {
+
+// ============================================================
+// RESTING PAPERS
+// ============================================================
+
+const RESTING_PAPERS = [
+  {
     title: "Mental Disorders and Earnings in the Short and the Very Long Term",
     coauthors: "",
     badge: "INVEST Working Papers 107/2024",
     links: [
-    ["Working paper", "https://osf.io/preprints/socarxiv/tcer4_v1"],
-    ["Older version 1", "https://ace-economics.fi/kuvat/dp145.pdf"],
-    ["Older version 2", "https://ace-economics.fi/kuvat/dp148.pdf"]
+      ["Working paper", "https://osf.io/preprints/socarxiv/tcer4_v1"],
+      ["Older version 1", "https://ace-economics.fi/kuvat/dp145.pdf"],
+      ["Older version 2", "https://ace-economics.fi/kuvat/dp148.pdf"]
     ]
-    },
+  },
   {
     title: "The Long-Term Effects of Alcohol Availability on Mortality: Evidence from an Alcohol Reform",
     coauthors: "",
     badge: "Aboa Centre for Economics Discussion Paper No. 115",
-    links: [["Working paper", "https://ace-economics.fi/kuvat/dp115.pdf"]]
+    links: [
+      ["Working paper", "https://ace-economics.fi/kuvat/dp115.pdf"]
+    ]
   }
 ];
- 
+
+
+// ============================================================
+// PUBLICATIONS
+// ============================================================
 
 const PUBLICATIONS = [
-   {
+  {
     title: "Impact of reducing welfare obstacles on union formation and dissolution among the unemployed: evidence from the Finnish basic income experiment",
     coauthors: 'with <a href="https://scholar.google.com/citations?hl=fi&user=VU0KxqMAAAAJ">Pasi Moisio</a>, <a href="https://scholar.google.com/citations?user=EaBOrk4AAAAJ&hl=fi">Outi Sirniö</a>, and <a href="https://researchportal.helsinki.fi/fi/persons/heikki-hiilamo/">Heikki Hiilamo</a>',
     journal: "Demographic Research",
-    year: "2026", volume: "55", pages: "665–678",
-    links: [["Journal", "10.4054/DemRes.2026.55.21"]]
+    year: "2026",
+    volume: "55",
+    pages: "665–678",
+    links: [["Journal", "https://doi.org/10.4054/DemRes.2026.55.21"]]
   },
   {
     title: "The Effect of Age-Specific Stay-at-Home Recommendation on Healthcare Utilization: Evidence from Finland's COVID-19 Policy",
     coauthors: 'with <a href="https://www.utu.fi/fi/ihmiset/jukka-laaksonen">Jukka Laaksonen</a> and <a href="https://www.utu.fi/en/people/mika-kortelainen">Mika Kortelainen</a>',
     journal: "European Journal of Health Economics",
-    year: "2026", volume: "27", pages: "1323–1349",
+    year: "2026",
+    volume: "27",
+    pages: "1323–1349",
     links: [["Journal", "https://doi.org/10.1007/s10198-025-01887-z"]]
   },
   {
     title: "A Family Affair? Long-Term Economic and Mental Health Effects of Spousal Cancer",
     coauthors: 'with <a href="http://www.petribockerman.fi/">Petri Böckerman</a>, <a href="https://www.utu.fi/en/people/mika-kortelainen">Mika Kortelainen</a>, and <a href="https://mariavaalavuo.com">Maria Vaalavuo</a>',
     journal: "Journal of Population Economics",
-    year: "2025", volume: "38", pages: "",
+    year: "2025",
+    volume: "38",
+    pages: "",
     links: [
-      ["Journal", "https://doi.org/10.1007/s00148-025-01070-x"], 
+      ["Journal", "https://doi.org/10.1007/s00148-025-01070-x"],
       ["WP", "https://osf.io/preprints/socarxiv/uwjsb"]
     ]
   },
@@ -249,30 +164,38 @@ const PUBLICATIONS = [
     title: "Childhood Adversities and Long-Term Sleep Problems: The Mediating Role of Affective Symptoms",
     coauthors: 'with <a href="https://www.utu.fi/fi/ihmiset/raimo-salokangas">R.K.R. Salokangas</a>, <a href="https://www.utu.fi/fi/ihmiset/tiina-from">Tiina From</a>, <a href="https://fi.linkedin.com/in/lara-lehtoranta-40a49018">Lara Lehtoranta</a>, Anne Juolevi, <a href="https://fi.linkedin.com/in/seppo-koskinen-b5a64765">Seppo Koskinen</a>, and <a href="https://www.utu.fi/fi/ihmiset/jarmo-hietala">Jarmo Hietala</a>',
     journal: "Sleep Medicine",
-    year: "2025", volume: "128", pages: "110–116",
+    year: "2025",
+    volume: "128",
+    pages: "110–116",
     links: [["Journal", "https://www.sciencedirect.com/science/article/pii/S1389945725000449"]]
   },
   {
     title: "Effects of Childhood Adversities on Alexithymia Features Vary Between Sexes",
     coauthors: 'with <a href="https://www.utu.fi/fi/ihmiset/raimo-salokangas">R.K.R. Salokangas</a>, <a href="https://www.utu.fi/fi/ihmiset/tiina-from">Tiina From</a>, <a href="https://fi.linkedin.com/in/lara-lehtoranta-40a49018">Lara Lehtoranta</a>, <a href="https://scholar.google.com/citations?user=i1rj0fwAAAAJ&hl=en">Jaana Suvisaari</a>, <a href="https://fi.linkedin.com/in/seppo-koskinen-b5a64765">Seppo Koskinen</a>, <a href="https://www.utu.fi/fi/ihmiset/jarmo-hietala">Jarmo Hietala</a>, <a href="https://fi.linkedin.com/in/matti-joukamaa-52145846">Matti Joukamaa</a>, and <a href="https://www.utu.fi/fi/ihmiset/max-karukivi">Max Karukivi</a>',
     journal: "European Journal of Psychotraumatology",
-    year: "2024", volume: "15(1)", pages: "",
+    year: "2024",
+    volume: "15(1)",
+    pages: "",
     links: [["Journal", "https://doi.org/10.1080/20008066.2024.2407256"]]
   },
   {
     title: "Gender Differences in the Association Between Adverse Childhood Experiences and Premature Mortality",
     coauthors: 'with <a href="https://www.utu.fi/fi/ihmiset/raimo-salokangas">R.K.R. Salokangas</a>, <a href="https://www.utu.fi/fi/ihmiset/tiina-from">Tiina From</a>, <a href="https://fi.linkedin.com/in/lara-lehtoranta-40a49018">Lara Lehtoranta</a>, Anne Juolevi, <a href="https://fi.linkedin.com/in/seppo-koskinen-b5a64765">Seppo Koskinen</a>, and <a href="https://www.utu.fi/fi/ihmiset/jarmo-hietala">Jarmo Hietala</a>',
     journal: "Child Abuse & Neglect",
-    year: "2024", volume: "153", pages: "",
+    year: "2024",
+    volume: "153",
+    pages: "",
     links: [["Journal", "https://www.sciencedirect.com/science/article/pii/S014521342400228X"]]
   },
   {
     title: "Gender Inequality Reinforced: The Impact of a Child's Health Shock on Parents' Labor Market Trajectories",
     coauthors: 'with <a href="https://mariavaalavuo.com/">Maria Vaalavuo</a> and <a href="https://ossitahvonen.github.io/">Ossi Tahvonen</a>',
     journal: "Demography",
-    year: "2023", volume: "60(4)", pages: "1005–1029",
+    year: "2023",
+    volume: "60(4)",
+    pages: "1005–1029",
     links: [
-      ["Journal", "https://doi.org/10.1215/00703370-10828906"], 
+      ["Journal", "https://doi.org/10.1215/00703370-10828906"],
       ["WP", "https://osf.io/preprints/socarxiv/wx83z"]
     ]
   },
@@ -280,90 +203,119 @@ const PUBLICATIONS = [
     title: "Did the Finnish Depression of the Early 1990s Have a Silver Lining? The Effect of Unemployment on Long-Term Physical Activity",
     coauthors: 'with <a href="http://www.petribockerman.fi/">Petri Böckerman</a>, <a href="https://www.oulu.fi/fi/tutkijat/sanna-huikari">Sanna Huikari</a>, <a href="https://www.oulu.fi/fi/tutkijat/marko-korhonen">Marko Korhonen</a>, <a href="https://scholar.google.com/citations?user=C0v5Z8YAAAAJ&hl=fi">Raija Korpelainen</a>',
     journal: "Economics & Human Biology",
-    year: "2022", volume: "46", pages: "",
+    year: "2022",
+    volume: "46",
+    pages: "",
     links: [["Journal", "https://doi.org/10.1016/j.ehb.2022.101139"]]
   },
   {
     title: "Effect of Childhood Adversities on Alcohol Problems Is Mainly Mediated by Depression",
     coauthors: 'with <a href="https://www.utu.fi/fi/ihmiset/raimo-salokangas">R.K.R. Salokangas</a>, <a href="https://www.utu.fi/fi/ihmiset/tiina-from">Tiina From</a>, <a href="https://www.utu.fi/fi/ihmiset/sinikka-luutonen">S. Luutonen</a>, and <a href="https://www.utu.fi/fi/ihmiset/jarmo-hietala">Jarmo Hietala</a>',
     journal: "The American Journal on Addictions",
-    year: "2022", volume: "27(5)", pages: "391–399",
+    year: "2022",
+    volume: "27(5)",
+    pages: "391–399",
     links: [["Journal", "https://doi.org/10.1111/ajad.12734"]]
   },
   {
     title: "Determinants of Costs of Care for Patients Attending Primary Care",
     coauthors: 'with <a href="https://www.utu.fi/fi/ihmiset/raimo-salokangas">R.K.R. Salokangas</a>, <a href="https://www.utu.fi/fi/ihmiset/tiina-from">Tiina From</a>, <a href="https://www.utu.fi/fi/ihmiset/sinikka-luutonen">S. Luutonen</a>, and <a href="https://www.utu.fi/fi/ihmiset/jarmo-hietala">Jarmo Hietala</a>',
     journal: "Psychiatria Fennica",
-    year: "2017", volume: "48", pages: "64–82",
+    year: "2017",
+    volume: "48",
+    pages: "64–82",
     links: [["Journal", "https://www.psykiatriantutkimussaatio.fi/wp-content/uploads/2021/05/Psychiatria-Fennica-2017_Salokangas-et-al..pdf"]]
   }
 ];
 
-  
+
+// ============================================================
+// BOOK CHAPTERS
+// ============================================================
+
 const BOOK_CHAPTERS = [
   {
     title: "Lessons from the Finnish Basic Income Experiment",
     coauthors: 'with <a href="https://scholar.google.com/citations?hl=fi&user=VU0KxqMAAAAJ">Pasi Moisio</a>, <a href="https://scholar.google.com/citations?user=EaBOrk4AAAAJ&hl=fi">Outi Sirniö</a>, and <a href="https://researchportal.helsinki.fi/fi/persons/heikki-hiilamo/">Heikki Hiilamo</a>',
     journal: "Beyond the Nordic Welfare State, Edward Elgar Publishing",
-    year: "2026", volume: "", pages: "265–280",
+    year: "2026",
+    volume: "",
+    pages: "265–280",
     links: [["Book", "https://doi.org/10.4337/9781035375448.00024"]]
   }
 ];
 
-  const PUBLICATIONS_IN_FINNISH = [
+
+// ============================================================
+// PUBLICATIONS IN FINNISH
+// ============================================================
+
+const PUBLICATIONS_IN_FINNISH = [
   {
     title: "Piilo-Markov-mallit elämänkulkututkimuksen sekvenssiaineistojen analyysissa",
     coauthors: 'with <a href="https://jounihelske.netlify.app/">Jouni Helske</a>, <a href="https://www.utu.fi/fi/ihmiset/satu-helske">Satu Helske</a>',
     journal: "Sosiaalilääketieteen aikakauslehti",
-    year: "2026", volume: "", pages: "",
+    year: "2026",
+    volume: "",
+    pages: "",
     links: []
   },
-  
   {
     title: "Taloustieteilijät monitieteisessä tutkimusyhteisössä: Kokemuksia INVEST-lippulaivasta",
     journal: "Kansantaloudellinen aikakauskirja",
-    year: "2025", volume: "121(2)", pages: "108–115",
+    year: "2025",
+    volume: "121(2)",
+    pages: "108–115",
     links: [["Journal", "https://journal.fi/kak/article/view/161620/106138"]]
   },
   {
     title: "Syövän vaikutukset puolison tuloihin ja työllisyyteen",
     coauthors: 'with <a href="http://www.petribockerman.fi/">Petri Böckerman</a>, <a href="https://www.utu.fi/en/people/mika-kortelainen">Mika Kortelainen</a>, and <a href="https://mariavaalavuo.com/">Maria Vaalavuo</a>',
     journal: "Sosiaalilääketieteen aikakauslehti",
-    year: "2023", volume: "60(3)", pages: "251-262",
+    year: "2023",
+    volume: "60(3)",
+    pages: "251-262",
     links: [["Journal", "https://doi.org/10.23990/sa.122525"]]
   },
   {
     title: "Kvasikokeelliset menetelmät terveydenhuollon ja terveystaloustieteen vaikutusarvioinneissa",
     coauthors: 'with <a href="https://www.utu.fi/en/people/mika-kortelainen">Mika Kortelainen</a>',
     journal: "Sosiaalilääketieteen aikakauslehti",
-    year: "2023", volume: "60(3)", pages: "305-320",
+    year: "2023",
+    volume: "60(3)",
+    pages: "305-320",
     links: [["Journal", "https://doi.org/10.23990/sa.122529"]]
   },
   {
     title: "Lapsen sairastuminen syöpään aiheuttaa mielenterveysoireita etenkin äidille",
     coauthors: 'with <a href="https://mariavaalavuo.com/">Maria Vaalavuo</a> and <a href="https://ossitahvonen.github.io/">Ossi Tahvonen</a>',
     journal: "SYLVA Tutkimus: Tietoa &amp; Tilastoja",
-    year: "2021", volume: "2",
+    year: "2021",
+    volume: "2",
     links: [["Journal", "https://www.sylva.fi/julkaisu/lapsen-sairastuminen-syopaan-aiheuttaa-mielenterveysoireita-etenkin-aidille/"]]
   },
   {
     title: "Lapsen sairastuminen syöpään vähentää etenkin äitien työtuloja",
     coauthors: 'with <a href="https://mariavaalavuo.com/">Maria Vaalavuo</a> and <a href="https://ossitahvonen.github.io/">Ossi Tahvonen</a>',
     journal: "SYLVA Tutkimus: Tietoa &amp; Tilastoja",
-    year: "2021", volume: "1",
+    year: "2021",
+    volume: "1",
     links: [["Journal", "https://www.sylva.fi/julkaisu/lapsen-sairastuminen-syopaan-vahentaa-etenkin-aitien-tyotuloja"]]
   },
   {
     title: "Esseitä taloudellisesta toiminnasta ja mielenterveyshäiriöistä",
     journal: "Kansantaloudellinen aikakauskirja",
-    year: "2021", volume: "117(1)", pages: "109–114",
+    year: "2021",
+    volume: "117(1)",
+    pages: "109–114",
     links: [["Journal", "https://www.taloustieteellinenyhdistys.fi/wp-content/uploads/2021/03/KAK_1_2021_WEB-111-116.pdf"]]
   }
 ];
 
- 
 
- 
+// ============================================================
+// TEACHING
+// ============================================================
 
 const TEACHING = [
   {
@@ -381,35 +333,69 @@ const TEACHING = [
 ];
 
 const VISITING_LECTURES = [
-  { year: "2024-2026", text: '"Health economics" (2h), <em>Empiirinen yhteiskuntapolitiikka</em>, Economics: Bachelor, University of Turku' },
-  { year: "2024", text: '"Economics of mental disorders" (4h), <em>Fundamentals of Public Mental Health</em>, Master\'s Degree Programme in Public Mental Health, University of Turku' },
-  { year: "2022", text: '"Health economics" (2h), <em>Mielenterveys ilmiönä</em>, Health Sciences: Bachelor, University of Tampere' }
+  {
+    year: "2024-2026",
+    text: '"Health economics" (2h), <em>Empiirinen yhteiskuntapolitiikka</em>, Economics: Bachelor, University of Turku'
+  },
+  {
+    year: "2024",
+    text: '"Economics of mental disorders" (4h), <em>Fundamentals of Public Mental Health</em>, Master\'s Degree Programme in Public Mental Health, University of Turku'
+  },
+  {
+    year: "2022",
+    text: '"Health economics" (2h), <em>Mielenterveys ilmiönä</em>, Health Sciences: Bachelor, University of Tampere'
+  }
 ];
 
+
 // ============================================================
-//  STOP EDITING — everything below renders the page
+// STOP EDITING — EVERYTHING BELOW RENDERS THE PAGE
 // ============================================================
 
 function renderPapers(list, containerId) {
   const el = document.getElementById(containerId);
+
   el.innerHTML = list.map(p => {
-    const validLinks = (p.links || []).filter(([, url]) => url && url !== '#');
-    const primaryLink = validLinks.length ? validLinks[0][1] : null;
+    const validLinks = (p.links || []).filter(
+      ([, url]) => url && url !== '#'
+    );
+
+    const primaryLink = validLinks.length
+      ? validLinks[0][1]
+      : null;
+
     const extraLinks = validLinks.slice(1);
+
     const titleHtml = primaryLink
       ? `<a href="${primaryLink}" class="paper-title-link">${p.title}</a>`
       : p.title;
+
     const linksHtml = extraLinks.length
-      ? `<span class="paper-inline-links">${extraLinks.map(([label, url]) => `[<a href="${url}">${label}</a>]`).join(' ')}</span>`
+      ? `<span class="paper-inline-links">${extraLinks.map(
+          ([label, url]) => `[<a href="${url}">${label}</a>]`
+        ).join(' ')}</span>`
       : '';
+
     const rows = [];
-    if (p.coauthors) rows.push(`<div class="paper-meta">${p.coauthors}</div>`);
+
+    if (p.coauthors) {
+      rows.push(`<div class="paper-meta">${p.coauthors}</div>`);
+    }
+
     if (p.badge || linksHtml) {
       const parts = [];
-      if (p.badge) parts.push(`<span class="journal">${p.badge}</span>`);
-      if (linksHtml) parts.push(linksHtml);
+
+      if (p.badge) {
+        parts.push(`<span class="journal">${p.badge}</span>`);
+      }
+
+      if (linksHtml) {
+        parts.push(linksHtml);
+      }
+
       rows.push(`<div class="paper-meta">${parts.join(' ')}</div>`);
     }
+
     return `
       <div class="paper">
         <div class="paper-title">${titleHtml}</div>
@@ -419,24 +405,43 @@ function renderPapers(list, containerId) {
   }).join('');
 }
 
+
 function renderPublications(list, containerId) {
   const el = document.getElementById(containerId);
+
   el.innerHTML = list.map(p => {
-    const validLinks = (p.links || []).filter(([, url]) => url && url !== '#');
-    const primaryLink = validLinks.length ? validLinks[0][1] : null;
+    const validLinks = (p.links || []).filter(
+      ([, url]) => url && url !== '#'
+    );
+
+    const primaryLink = validLinks.length
+      ? validLinks[0][1]
+      : null;
+
     const extraLinks = validLinks.slice(1);
+
     const titleHtml = primaryLink
       ? `<a href="${primaryLink}" class="paper-title-link">${p.title}</a>`
       : p.title;
+
     const linksHtml = extraLinks.length
-      ? `<div class="paper-meta"><span class="paper-inline-links">${extraLinks.map(([label, url]) => `[<a href="${url}">${label}</a>]`).join(' ')}</span></div>`
+      ? `<div class="paper-meta">
+          <span class="paper-inline-links">
+            ${extraLinks.map(
+              ([label, url]) => `[<a href="${url}">${label}</a>]`
+            ).join(' ')}
+          </span>
+        </div>`
       : '';
+
     return `
       <div class="paper">
         <div class="paper-title">${titleHtml}</div>
         <div class="paper-meta">
           ${p.coauthors ? p.coauthors + '<br>' : ''}
-          <span class="journal">${p.journal}</span>, ${p.year}${p.volume ? ', ' + p.volume : ''}${p.pages ? ', pp. ' + p.pages : ''}
+          <span class="journal">${p.journal}</span>,
+          ${p.year}${p.volume ? ', ' + p.volume : ''}
+          ${p.pages ? ', pp. ' + p.pages : ''}
         </div>
         ${linksHtml}
       </div>
@@ -445,9 +450,9 @@ function renderPublications(list, containerId) {
 }
 
 
-
 function renderTeaching(list, visitingList) {
   const el = document.getElementById('teaching-list');
+
   const mainHtml = list.map(t => `
     <div class="teaching-item">
       <div class="teaching-title">${t.title}</div>
@@ -455,145 +460,93 @@ function renderTeaching(list, visitingList) {
     </div>
   `).join('');
 
-  const visitingHtml = visitingList.map(v =>
-    `<li><span class="news-year">${v.year}</span><span>${v.text}</span></li>`
-  ).join('');
+  const visitingHtml = visitingList.map(v => `
+    <li>
+      <span class="news-year">${v.year}</span>
+      <span>${v.text}</span>
+    </li>
+  `).join('');
 
   el.innerHTML = mainHtml + `
-    <div class="section-subheading" style="margin-top:18px;">Visiting Lectures</div>
+    <div class="section-subheading" style="margin-top:18px;">
+      Visiting Lectures
+    </div>
     <ul class="news-list">${visitingHtml}</ul>
   `;
 }
 
+
+// ============================================================
+// INITIALIZE PAGE
+// ============================================================
+
 document.addEventListener('DOMContentLoaded', () => {
-  // Profile / hero
-  document.getElementById('hero-photo').src = PROFILE.photo;
-  document.getElementById('hero-photo').alt = PROFILE.name;
+
+  // Profile
+  const heroPhoto = document.getElementById('hero-photo');
+  heroPhoto.src = PROFILE.photo;
+  heroPhoto.alt = PROFILE.name;
+
   document.getElementById('hero-name').textContent = PROFILE.name;
-  const pos = PROFILE.position;
-  const emailLine = `<span style="color:var(--muted)">email</span> <a href="mailto:${PROFILE.email}" style="color:var(--text);text-decoration:none;">${PROFILE.email}</a>`;
-  document.getElementById('hero-position').innerHTML = [...pos, emailLine].join('<br>');
+
+  const emailLine = `
+    <span style="color:var(--muted)">email</span>
+    <a href="mailto:${PROFILE.email}"
+       style="color:var(--text);text-decoration:none;">
+      ${PROFILE.email}
+    </a>
+  `;
+
+  document.getElementById('hero-position').innerHTML =
+    [...PROFILE.position, emailLine].join('<br>');
+
   document.getElementById('hero-cv').href = PROFILE.cv;
 
-  // Conditionally render Google Scholar and ORCID buttons
+
+  // Google Scholar and ORCID
   const btnContainer = document.getElementById('sidebar-btns');
+
   if (PROFILE.scholar) {
     const a = document.createElement('a');
     a.href = PROFILE.scholar;
     a.className = 'sidebar-btn sidebar-btn-icon';
     a.title = 'Google Scholar';
-    a.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.749-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>`;
+    a.setAttribute('aria-label', 'Google Scholar');
+
+    a.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.749-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+      </svg>
+    `;
+
     btnContainer.appendChild(a);
   }
+
   if (PROFILE.orcid) {
     const a = document.createElement('a');
     a.href = PROFILE.orcid;
     a.className = 'sidebar-btn sidebar-btn-icon';
     a.title = 'ORCID';
-    a.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>`;
+    a.setAttribute('aria-label', 'ORCID');
+
+    a.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/>
+      </svg>
+    `;
+
     btnContainer.appendChild(a);
   }
 
-  // About
-  document.getElementById('about-text').innerHTML = ABOUT.map(p => `<p>${p}</p>`).join('');
 
-  // News section — hide if empty
-  if (NEWS.length > 0) {
-    document.getElementById('news-section').style.display = '';
-    document.getElementById('news-list').innerHTML = NEWS.map(n =>
-      `<li><span class="news-year">${n.year}</span><span>${n.text}</span></li>`
-    ).join('');
-  }
+  // About
+  document.getElementById('about-text').innerHTML =
+    ABOUT.map(p => `<p>${p}</p>`).join('');
+
 
   // Papers
   renderPapers(WORK_IN_PROGRESS, 'wip-list');
   renderPapers(RESTING_PAPERS, 'resting-papers-list');
-  renderPublications(PUBLICATIONS, 'publications-list');
-  renderPublications(BOOK_CHAPTERS, 'book-chapters-list');
-  renderPublications(PUBLICATIONS_IN_FINNISH, 'publications-finnish-list');
-  renderTeaching(TEACHING, VISITING_LECTURES);
 
-  // Header shadow on scroll
-  window.addEventListener('scroll', () => {
-    document.querySelector('header').classList.toggle('scrolled', window.scrollY > 0);
-  }, { passive: true });
-
-  // Active nav link tracks current section
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('nav a[href^="#"]');
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navLinks.forEach(a => a.classList.remove('active'));
-        const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
-        if (active) active.classList.add('active');
-      }
-    });
-  }, { rootMargin: '-10% 0px -80% 0px' });
-  sections.forEach(s => sectionObserver.observe(s));
-});
-</script>
-
-<header>
-  <div class="header-inner">
-    <nav>
-       <a href="#top">About</a>
-      <a href="#wip">Work in Progress</a>
-      <a href="#publications">Publications</a>
-      <a href="#teaching">Teaching</a>
-      <a href="CV_Salokangas.pdf" class="nav-cv">CV</a>
-    </nav>
-  </div>
-</header>
-
-<div class="layout" id="top">
-
-  <aside class="sidebar">
-    <img id="hero-photo" src="" class="sidebar-photo" alt="">
-    <h1 id="hero-name"></h1>
-    <div class="position" id="hero-position"></div>
-    <div class="sidebar-links">
-      <div id="sidebar-btns" class="sidebar-btns">
-        <a id="hero-cv" href="" class="sidebar-btn sidebar-btn-icon" title="CV">CV</a>
-      </div>
-    </div>
-  </aside>
-
-  <main class="main-content">
-
-    <div id="about-text" class="about-intro"></div>
-
-    <!-- News section: hidden by default, shown when NEWS array is non-empty -->
-    <section id="news-section" style="display:none;">
-      <h2>News</h2>
-      <ul id="news-list" class="news-list"></ul>
-    </section>
-
-    <section id="wip">
-      <h2>Work in Progress</h2>
-      <div id="wip-list"></div>
-      <div class="section-subheading">Resting Papers</div>
-      <div id="resting-papers-list"></div>
-    </section>
-    
-    <section id="publications">
-      <h2>Publications</h2>
-      <div class="section-subheading">Peer-reviewed publications in English</div> 
-      <div id="publications-list"></div>
-      <div class="section-subheading">Book Chapters</div>
-      <div id="book-chapters-list"></div>
-      <div class="section-subheading">Publications in Finnish</div>
-      <div id="publications-finnish-list"></div>
-    </section>
-
-
-    <section id="teaching">
-      <h2>Teaching</h2>
-      <div id="teaching-list"></div>
-    </section>
-
-  </main>
-
-</div>
-</body>
-</html>
+  // Publications
+  renderPublications
