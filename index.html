@@ -456,53 +456,29 @@ const VISITING_LECTURES = [
 
 
 // ============================================================
-// STOP EDITING — EVERYTHING BELOW RENDERS THE PAGE
+//  STOP EDITING — everything below renders the page
 // ============================================================
 
 function renderPapers(list, containerId) {
   const el = document.getElementById(containerId);
-
   el.innerHTML = list.map(p => {
-    const validLinks = (p.links || []).filter(
-      ([, url]) => url && url !== '#'
-    );
-
-    const primaryLink = validLinks.length
-      ? validLinks[0][1]
-      : null;
-
+    const validLinks = (p.links || []).filter(([, url]) => url && url !== '#');
+    const primaryLink = validLinks.length ? validLinks[0][1] : null;
     const extraLinks = validLinks.slice(1);
-
     const titleHtml = primaryLink
       ? `<a href="${primaryLink}" class="paper-title-link">${p.title}</a>`
       : p.title;
-
     const linksHtml = extraLinks.length
-      ? `<span class="paper-inline-links">${extraLinks.map(
-          ([label, url]) => `[<a href="${url}">${label}</a>]`
-        ).join(' ')}</span>`
+      ? `<span class="paper-inline-links">${extraLinks.map(([label, url]) => `[<a href="${url}">${label}</a>]`).join(' ')}</span>`
       : '';
-
     const rows = [];
-
-    if (p.coauthors) {
-      rows.push(`<div class="paper-meta">${p.coauthors}</div>`);
-    }
-
+    if (p.coauthors) rows.push(`<div class="paper-meta">${p.coauthors}</div>`);
     if (p.badge || linksHtml) {
       const parts = [];
-
-      if (p.badge) {
-        parts.push(`<span class="journal">${p.badge}</span>`);
-      }
-
-      if (linksHtml) {
-        parts.push(linksHtml);
-      }
-
+      if (p.badge) parts.push(`<span class="journal">${p.badge}</span>`);
+      if (linksHtml) parts.push(linksHtml);
       rows.push(`<div class="paper-meta">${parts.join(' ')}</div>`);
     }
-
     return `
       <div class="paper">
         <div class="paper-title">${titleHtml}</div>
@@ -512,43 +488,24 @@ function renderPapers(list, containerId) {
   }).join('');
 }
 
-
 function renderPublications(list, containerId) {
   const el = document.getElementById(containerId);
-
   el.innerHTML = list.map(p => {
-    const validLinks = (p.links || []).filter(
-      ([, url]) => url && url !== '#'
-    );
-
-    const primaryLink = validLinks.length
-      ? validLinks[0][1]
-      : null;
-
+    const validLinks = (p.links || []).filter(([, url]) => url && url !== '#');
+    const primaryLink = validLinks.length ? validLinks[0][1] : null;
     const extraLinks = validLinks.slice(1);
-
     const titleHtml = primaryLink
       ? `<a href="${primaryLink}" class="paper-title-link">${p.title}</a>`
       : p.title;
-
     const linksHtml = extraLinks.length
-      ? `<div class="paper-meta">
-          <span class="paper-inline-links">
-            ${extraLinks.map(
-              ([label, url]) => `[<a href="${url}">${label}</a>]`
-            ).join(' ')}
-          </span>
-        </div>`
+      ? `<div class="paper-meta"><span class="paper-inline-links">${extraLinks.map(([label, url]) => `[<a href="${url}">${label}</a>]`).join(' ')}</span></div>`
       : '';
-
     return `
       <div class="paper">
         <div class="paper-title">${titleHtml}</div>
         <div class="paper-meta">
-          ${p.coauthors ? p.coauthors + '<br>' : ''}
-          <span class="journal">${p.journal}</span>,
-          ${p.year}${p.volume ? ', ' + p.volume : ''}
-          ${p.pages ? ', pp. ' + p.pages : ''}
+          ${p.coauthors}<br>
+          <span class="journal">${p.journal}</span>, ${p.year}${p.volume ? ', ' + p.volume : ''}${p.pages ? ', pp. ' + p.pages : ''}
         </div>
         ${linksHtml}
       </div>
@@ -556,10 +513,24 @@ function renderPublications(list, containerId) {
   }).join('');
 }
 
+function renderFinnish(list, containerId) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = list.map(p => {
+    const titleHtml = p.link
+      ? `<a href="${p.link}" class="paper-title-link">${p.title}</a>`
+      : p.title;
+    const langNote = p.lang === 'fi' ? ' <span class="lang-note">in Finnish</span>' : '';
+    return `
+      <div class="finnish-item">
+        <div class="finnish-title">${titleHtml}</div>
+        <div class="finnish-meta">${p.meta}${langNote}</div>
+      </div>
+    `;
+  }).join('');
+}
 
 function renderTeaching(list, visitingList) {
   const el = document.getElementById('teaching-list');
-
   const mainHtml = list.map(t => `
     <div class="teaching-item">
       <div class="teaching-title">${t.title}</div>
@@ -567,135 +538,152 @@ function renderTeaching(list, visitingList) {
     </div>
   `).join('');
 
-  const visitingHtml = visitingList.map(v => `
-    <li>
-      <span class="news-year">${v.year}</span>
-      <span>${v.text}</span>
-    </li>
-  `).join('');
+  const visitingHtml = visitingList.map(v =>
+    `<li><span class="news-year">${v.year}</span><span>${v.text}</span></li>`
+  ).join('');
 
   el.innerHTML = mainHtml + `
-    <div class="section-subheading" style="margin-top:18px;">
-      Visiting Lectures
-    </div>
+    <div class="section-subheading" style="margin-top:18px;">Visiting Lectures</div>
     <ul class="news-list">${visitingHtml}</ul>
   `;
 }
 
-
-// ============================================================
-// INITIALIZE PAGE
-// ============================================================
-
 document.addEventListener('DOMContentLoaded', () => {
-
-  // Profile
-  const heroPhoto = document.getElementById('hero-photo');
-  heroPhoto.src = PROFILE.photo;
-  heroPhoto.alt = PROFILE.name;
-
+  // Profile / hero
+  document.getElementById('hero-photo').src = PROFILE.photo;
+  document.getElementById('hero-photo').alt = PROFILE.name;
   document.getElementById('hero-name').textContent = PROFILE.name;
-
-  const emailLine = `
-    <span style="color:var(--muted)">email</span>
-    <a href="mailto:${PROFILE.email}"
-       style="color:var(--text);text-decoration:none;">
-      ${PROFILE.email}
-    </a>
-  `;
-
-  document.getElementById('hero-position').innerHTML =
-    [...PROFILE.position, emailLine].join('<br>');
-
+  const pos = PROFILE.position;
+  const emailLine = `<span style="color:var(--muted)">email</span> <a href="mailto:${PROFILE.email}" style="color:var(--text);text-decoration:none;">${PROFILE.email}</a>`;
+  document.getElementById('hero-position').innerHTML = [...pos, emailLine].join('<br>');
   document.getElementById('hero-cv').href = PROFILE.cv;
 
-
-  // Google Scholar and ORCID
+  // Conditionally render Google Scholar and ORCID buttons
   const btnContainer = document.getElementById('sidebar-btns');
-
   if (PROFILE.scholar) {
     const a = document.createElement('a');
     a.href = PROFILE.scholar;
     a.className = 'sidebar-btn sidebar-btn-icon';
     a.title = 'Google Scholar';
-    a.setAttribute('aria-label', 'Google Scholar');
-
-    a.innerHTML = `
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.749-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
-      </svg>
-    `;
-
+    a.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.749-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>`;
     btnContainer.appendChild(a);
   }
-
   if (PROFILE.orcid) {
     const a = document.createElement('a');
     a.href = PROFILE.orcid;
     a.className = 'sidebar-btn sidebar-btn-icon';
     a.title = 'ORCID';
-    a.setAttribute('aria-label', 'ORCID');
-
-    a.innerHTML = `
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/>
-      </svg>
-    `;
-
+    a.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>`;
     btnContainer.appendChild(a);
   }
 
-
   // About
-  document.getElementById('about-text').innerHTML =
-    ABOUT.map(p => `<p>${p}</p>`).join('');
+  document.getElementById('about-text').innerHTML = ABOUT.map(p => `<p>${p}</p>`).join('');
 
+  // News section — hide if empty
+  if (NEWS.length > 0) {
+    document.getElementById('news-section').style.display = '';
+    document.getElementById('news-list').innerHTML = NEWS.map(n =>
+      `<li><span class="news-year">${n.year}</span><span>${n.text}</span></li>`
+    ).join('');
+  }
 
   // Papers
-  renderPapers(WORK_IN_PROGRESS, 'wip-list');
-  renderPapers(RESTING_PAPERS, 'resting-papers-list');
-
-  // Publications
+    renderPapers(WORK_IN_PROGRESS, 'wip-list');
   renderPublications(PUBLICATIONS, 'publications-list');
   renderPublications(BOOK_CHAPTERS, 'book-chapters-list');
-  renderPublications(PUBLICATIONS_IN_FINNISH, 'publications-finnish-list');
-
-  // Teaching
+  renderPapers(WORKING_PAPERS, 'working-papers-list');
+  renderFinnish(FINNISH_PUBLICATIONS, 'finnish-list');
   renderTeaching(TEACHING, VISITING_LECTURES);
-
 
   // Header shadow on scroll
   window.addEventListener('scroll', () => {
-    document.querySelector('header').classList.toggle(
-      'scrolled',
-      window.scrollY > 0
-    );
+    document.querySelector('header').classList.toggle('scrolled', window.scrollY > 0);
   }, { passive: true });
 
-
-  // Active navigation link
+  // Active nav link tracks current section
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('nav a[href^="#"]');
-
   const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         navLinks.forEach(a => a.classList.remove('active'));
-
-        const active = document.querySelector(
-          `nav a[href="#${entry.target.id}"]`
-        );
-
-        if (active) {
-          active.classList.add('active');
-        }
+        const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
       }
     });
-  }, {
-    rootMargin: '-10% 0px -80% 0px'
-  });
-
+  }, { rootMargin: '-10% 0px -80% 0px' });
   sections.forEach(s => sectionObserver.observe(s));
-
 });
 </script>
+
+<header>
+  <div class="header-inner">
+    <nav>
+       <a href="#top">About</a>
+      <a href="#wip">In Progress</a>
+      <a href="#publications">Publications</a>
+      <a href="#working-papers">Working Papers</a>
+      <a href="#finnish">Finnish Publications</a>
+      <a href="#teaching">Teaching</a>
+      <a href="CV_Salokangas.pdf" class="nav-cv">CV</a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout" id="top">
+
+  <aside class="sidebar">
+    <img id="hero-photo" src="" class="sidebar-photo" alt="">
+    <h1 id="hero-name"></h1>
+    <div class="position" id="hero-position"></div>
+    <div class="sidebar-links">
+      <div id="sidebar-btns" class="sidebar-btns">
+        <a id="hero-cv" href="" class="sidebar-btn sidebar-btn-icon" title="CV">CV</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <div id="about-text" class="about-intro"></div>
+
+    <!-- News section: hidden by default, shown when NEWS array is non-empty -->
+    <section id="news-section" style="display:none;">
+      <h2>News</h2>
+      <ul id="news-list" class="news-list"></ul>
+    </section>
+
+    <section id="wip">
+      <h2>Work in Progress</h2>
+      <div id="wip-list"></div>
+    </section>
+    
+    <section id="publications">
+      <h2>Publications</h2>
+      <div id="publications-list"></div>
+      <div class="section-subheading">Book Chapters</div>
+      <div id="book-chapters-list"></div>
+    </section>
+
+     <section id="working-papers">
+      <h2>Working Papers</h2>
+      <div id="working-papers-list"></div>
+    </section>
+
+    <section id="finnish">
+      <h2>Finnish publications</h2>
+      <div id="finnish-list"></div>
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <div id="teaching-list"></div>
+    </section>
+
+  </main>
+
+</div>
+</body>
+</html>
+
